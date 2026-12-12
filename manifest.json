@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "@car2db/mcp-server",
   "display_name": "Car2DB API v3",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Search and browse vehicle specifications from Car2DB — makes, models, trims, equipment and full technical data",
   "author": {
     "name": "Car2DB",
@@ -24,8 +24,7 @@
       "env": {
         "CAR2DB_API_KEY": "${user_config.api_key}",
         "CAR2DB_REFERER": "${user_config.referer}",
-        "CAR2DB_LANGUAGE": "${user_config.language}",
-        "MCP_TRANSPORT": "stdio"
+        "CAR2DB_LANGUAGE": "${user_config.language}"
       }
     }
   },
@@ -33,22 +32,21 @@
     "api_key": {
       "type": "string",
       "title": "API Key",
-      "description": "Your Car2DB API key (optional, demo key will be used if not provided). Get your key at https://car2db.com/api/ or try demo at https://car2db.com/api-token-demo/",
+      "description": "Your Car2DB API key. Free demo key: https://car2db.com/api-token-demo/. Full access: https://car2db.com/api/",
       "sensitive": true,
-      "required": false,
-      "default": ""
+      "required": true
     },
     "referer": {
       "type": "string",
       "title": "Referer URL",
-      "description": "The URL of your project or site (e.g. https://yourproject.com). Required by the Car2DB API — must match the URL registered with your API key.",
-      "required": true,
+      "description": "URL of your project (e.g. https://yourproject.com), sent in the Referer header. Optional.",
+      "required": false,
       "default": ""
     },
     "language": {
       "type": "string",
       "title": "Language",
-      "description": "Response language: en-US, ru-RU, de-DE, es-ES, it-IT, pl-PL, fr-FR, da-DA, lv-LV, th-TH, zh-CN",
+      "description": "Response language: en-US, de-DE, es-ES, fr-FR, it-IT, pl-PL, pt-BR, da-DA, tr-TR, ru-RU, ar-SA",
       "default": "en-US",
       "required": false
     }

@@ -30,6 +30,12 @@ export class Car2DBApiClient {
    * Performs a GET request to the API
    */
   async get<T>(path: string, params?: Record<string, string | number | boolean>): Promise<T> {
+    if (!this.apiKey) {
+      throw new Error(
+        'CAR2DB_API_KEY is not set. Get a free demo key at https://car2db.com/api-token-demo/ and add it to the MCP server settings'
+      );
+    }
+
     const url = this.buildUrl(path, params);
     return this.fetchWithRetry<T>(url);
   }

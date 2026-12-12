@@ -38,7 +38,9 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
     
     if (clientInfo) {
       const referer = `${clientInfo.name}/${clientInfo.version}`;
-      apiClient.setReferer(referer);
+      if (!process.env.CAR2DB_REFERER?.trim()) {
+        apiClient.setReferer(referer);
+      }
       console.error(`Client connected: ${referer}`);
     }
     
@@ -62,7 +64,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
         {
           name: 'search_vehicles',
           description:
-            'Search for vehicles using natural language. Examples: "Toyota Camry 2020", "BMW diesel SUV", "electric cars". Returns models with matching trims grouped by relevance.',
+            'Search for vehicles using natural language. Examples: "Toyota Camry 2020", "BMW X5 xDrive40i", "BMW diesel SUV". Returns models with matching trims grouped by relevance.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -72,7 +74,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
               yearFrom: {
                 type: 'number',
@@ -150,7 +152,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
             },
             required: ['level'],
@@ -174,7 +176,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
             },
           },
@@ -192,7 +194,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
               page: {
                 type: 'number',
@@ -218,7 +220,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
               page: {
                 type: 'number',
@@ -248,7 +250,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
               page: {
                 type: 'number',
@@ -278,7 +280,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
               page: {
                 type: 'number',
@@ -304,7 +306,7 @@ export function createMcpServer(apiClient: Car2DBApiClient): Server {
               },
               typeId: {
                 type: 'number',
-                description: 'Vehicle type filter: 1=cars, 2=motorcycles, 3=trucks',
+                description: 'Vehicle type filter: 1=passenger cars. Other types return 403 unless the key includes them',
               },
             },
             required: ['year'],

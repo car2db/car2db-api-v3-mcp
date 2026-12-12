@@ -3,22 +3,40 @@
 [![npm version](https://img.shields.io/npm/v/@car2db/mcp-server)](https://www.npmjs.com/package/@car2db/mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-MCP (Model Context Protocol) server for Car2DB API v3, enabling LLM agents (Claude, ChatGPT, Cursor, VSCode) to directly interact with automotive database.
+Car specifications for AI assistants. This MCP server connects Claude, Cursor, VS Code and other MCP clients to the [Car2DB API](https://car2db.com/api/): makes, models, generations, trims, technical specs and equipment.
 
-## Features
+**[Get a free demo key](https://car2db.com/api-token-demo/)** — sent by email, no card required.
 
-- **Complete Vehicle Database** — Access detailed specifications for cars, motorcycles, and trucks
-- **Smart Search** — Natural language vehicle search
-- **Rich Data** — Technical specs, equipment packages, and detailed characteristics
-- **Multi-language** — Support for 11 languages
-- **Dual Transport** — stdio (Claude Desktop/Cursor) and SSE (remote access)
-- **Docker Ready** — Production-ready containerization
+## What is inside
 
-## Quick Start
+- 450+ makes, 5,800+ models, 120,000+ trims
+- Cars from the USA, Europe, Japan, Korea and China
+- 80+ specification fields: engine, performance, transmission, fuel consumption, dimensions, weight
+- Equipment and options for individual trims
+- Monthly data updates
 
-### Claude Desktop Configuration
+Not included: VIN decoding, license plates, prices, photos.
 
-Add to your `claude_desktop_config.json`:
+## Use cases
+
+| Task | Example prompt |
+|------|----------------|
+| Look up specs | "What are the engine, power and dimensions of the BMW X5 xDrive40i?" |
+| Compare cars | "Compare the Audi Q7 3.0 AT 333 hp and the BMW X5 xDrive40i" |
+| Fill a product catalog | "List all generations of the BMW X5 with production years" |
+| Check equipment | "Which options are standard on this trim?" |
+| Build an integration | "Write code that fills make, model and trim dropdowns from this data" |
+
+All of these work with the demo key: it covers Audi and BMW.
+
+## Quick start
+
+1. Get a key: [free demo](https://car2db.com/api-token-demo/) or [full access](https://car2db.com/api/).
+2. Add the server to your client. Node.js 20 or newer is required.
+
+### Claude Desktop
+
+`claude_desktop_config.json`:
 
 ```json
 {
@@ -28,312 +46,135 @@ Add to your `claude_desktop_config.json`:
       "args": ["-y", "@car2db/mcp-server"],
       "env": {
         "CAR2DB_API_KEY": "your_api_key_here",
-        "CAR2DB_REFERER": "https://yourproject.com",
-        "CAR2DB_LANGUAGE": "en-US"
+        "CAR2DB_REFERER": "https://yourproject.com"
       }
     }
   }
 }
 ```
 
-**Get your API key:** https://car2db.com/api/
-**Try demo key:** https://car2db.com/api-token-demo/
+Without editing files: download [car2db-api-v3-mcp.mcpb](https://github.com/car2db/car2db-api-v3-mcp/releases/latest/download/car2db-api-v3-mcp.mcpb), open it in Claude Desktop and enter the key.
 
-### GitHub Copilot Configuration
+### Claude Code
 
-For GitHub Copilot, use the `.vscode/mcp.json` configuration file in your project:
+```bash
+claude mcp add car2db \
+  --env CAR2DB_API_KEY=your_api_key_here \
+  --env CAR2DB_REFERER=https://yourproject.com \
+  -- npx -y @car2db/mcp-server
+```
+
+### Cursor
+
+`.cursor/mcp.json` in the project or `~/.cursor/mcp.json`: the same JSON as for Claude Desktop.
+
+### VS Code (GitHub Copilot)
+
+`.vscode/mcp.json`:
 
 ```json
 {
   "servers": {
     "car2db": {
-      "command": "node",
-      "args": ["dist/index.js"],
-      "env": {
-        "CAR2DB_API_KEY": "your_api_key_here",
-        "CAR2DB_REFERER": "https://yourproject.com",
-        "CAR2DB_LANGUAGE": "en-US",
-        "MCP_TRANSPORT": "stdio"
-      }
-    }
-  }
-}
-```
-
-Or use npx for zero-install:
-
-```json
-{
-  "mcpServers": {
-    "car2db": {
+      "type": "stdio",
       "command": "npx",
       "args": ["-y", "@car2db/mcp-server"],
       "env": {
         "CAR2DB_API_KEY": "your_api_key_here",
-        "CAR2DB_REFERER": "https://yourproject.com",
-        "CAR2DB_LANGUAGE": "en-US"
+        "CAR2DB_REFERER": "https://yourproject.com"
       }
     }
   }
 }
 ```
 
-**Get your API key:** https://car2db.com/api/  
-**Try demo key:** https://car2db.com/api-token-demo/
+## Keys and limits
 
-## Installation Options
+| | Demo | Full |
+|---|---|---|
+| Price | Free | $49 per month |
+| Data | Audi and BMW | All makes |
+| Requests | 1,000 per month | Fair use |
+| Get it | [car2db.com/api-token-demo](https://car2db.com/api-token-demo/) | [car2db.com/api](https://car2db.com/api/) |
 
-### 1. MCPB Package (One-Click Install)
+The same data is available as a [MySQL and CSV download](https://car2db.com/) and an [Excel file](https://car2db.com/excel/).
 
-Download the pre-built MCPB extension for easy installation in Claude Desktop or other MCP clients:
+## Configuration
 
-**[Download car2db-api-v3-mcp.mcpb](https://github.com/car2db/car2db-api-v3-mcp/releases/latest/download/car2db-api-v3-mcp.mcpb)**
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `CAR2DB_API_KEY` | Yes | — | API key |
+| `CAR2DB_REFERER` | No | MCP client name | URL of your project, sent in the `Referer` header |
+| `CAR2DB_LANGUAGE` | No | `en-US` | Language of specifications and equipment |
 
-MCPB is a ZIP archive containing a local MCP server and `manifest.json` describing the server and its capabilities — just download and install with one click.
+Languages: `en-US`, `de-DE`, `es-ES`, `fr-FR`, `it-IT`, `pl-PL`, `pt-BR`, `da-DA`, `tr-TR`, `ru-RU`, `ar-SA` (Arabic data arrives with the late December 2026 update; until then responses are in English).
 
-#### Installation Steps:
-1. Download the `.mcpb` file from GitHub releases
-2. Double-click the file or drag it into your MCP client
-3. Configure your API key in the setup dialog (optional, demo key will be used if not provided)
-4. Click "Install" and start using the extension
+## Tools
 
-**GitHub Releases:** https://github.com/car2db/car2db-api-v3-mcp/releases
+| Tool | Returns | Parameters |
+|------|---------|------------|
+| `search_vehicles` | Models and matching trims for a text query | `q`, `typeId`, `yearFrom`, `yearTo` |
+| `get_trim_full` | All specifications of a trim and its equipment list | `trimId` |
+| `get_equipment_full` | All options of an equipment package | `equipmentId` |
+| `browse_catalog` | One catalog level without pagination | `level`, parent IDs, `typeId` |
+| `list_makes` | Makes | `typeId`, `page`, `itemsPerPage` |
+| `list_models` | Models | `makeId`, `typeId`, `page`, `itemsPerPage` |
+| `list_generations` | Generations with production years | `modelId`, `typeId`, `page`, `itemsPerPage` |
+| `list_series` | Body styles | `modelId`, `generationId`, `typeId`, `page`, `itemsPerPage` |
+| `list_trims` | Trims | `seriesId`, `modelId`, `typeId`, `page`, `itemsPerPage` |
+| `get_year_vehicles` | IDs of makes and models produced in a year | `year`, `typeId` |
 
-### 2. npx (Zero Install)
+`itemsPerPage` is capped at 100. `typeId` is `1` for passenger cars; other vehicle types return `403` unless the key includes them.
 
-```bash
-npx @car2db/mcp-server
+### Example
+
+Prompt: "What are the specs of the BMW X5 xDrive40i?"
+
+1. `search_vehicles` with `q: "BMW X5 xDrive40i"` finds trim `238451`.
+2. `get_trim_full` with `trimId: 238451` returns the full record. Its key specifications:
+
+```json
+{
+  "engineVolume": 2998,
+  "power": 340,
+  "transmission": "Automatic",
+  "transmissionGears": 8,
+  "drive": "All wheel drive (AWD)",
+  "bodyType": "Crossover",
+  "seats": 5,
+  "acceleration": 5.5,
+  "fuelConsumptionMixed": 8.5,
+  "maxSpeed": 243
+}
 ```
 
-### 3. Global npm Installation
+## Troubleshooting
 
-```bash
-npm install -g @car2db/mcp-server
-car2db-mcp
-```
+| Error | Cause |
+|-------|-------|
+| `CAR2DB_API_KEY is not set` | No key in the server settings. [Get a free demo key](https://car2db.com/api-token-demo/) |
+| `401` | The key is mistyped or expired |
+| `403` | The key does not include this vehicle type |
+| `429` | Too many requests, retry later |
 
-### 4. Local Development
+## Development
 
 ```bash
 git clone https://github.com/car2db/car2db-api-v3-mcp.git
 cd car2db-api-v3-mcp
 npm install
 npm run build
-npm start
-```
-
-### 5. Docker (for SSE mode)
-
-```bash
-docker-compose up -d
-```
-
-Or manually:
-
-```bash
-docker build -t car2db-mcp .
-docker run -p 3000:3000 \
-  -e CAR2DB_API_KEY=your_key \
-  -e CAR2DB_REFERER=https://yourproject.com \
-  car2db-mcp
-```
-
-## Configuration
-
-### Environment Variables
-
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `CAR2DB_API_KEY` | ✅ | — | Bearer token for API authorization. Get it at [car2db.com/api](https://car2db.com/api/) |
-| `CAR2DB_REFERER` | ✅ | — | URL of your project/site (e.g. `https://yourproject.com`). Must match the URL registered with your API key. |
-| `CAR2DB_LANGUAGE` | ❌ | `en-US` | API response language: `en-US`, `ru-RU`, `de-DE`, `es-ES`, `it-IT`, `pl-PL`, `fr-FR`, `da-DA`, `lv-LV`, `th-TH`, `zh-CN` |
-| `MCP_TRANSPORT` | ❌ | `stdio` | Transport mode: `stdio` (Claude Desktop/Cursor) or `sse` (HTTP Server-Sent Events) |
-| `MCP_SSE_PORT` | ❌ | `3000` | Port for SSE mode (only used when `MCP_TRANSPORT=sse`) |
-
-### Referer header
-
-The Car2DB API requires a `Referer` header in every request. Set `CAR2DB_REFERER` to the URL of the project or site that uses this MCP server. This URL must match the one registered with your API key on [car2db.com](https://car2db.com/api/).
-
-If `CAR2DB_REFERER` is not set, a warning is printed at startup and API requests will fail with `403 Forbidden`.
-
-### Example .env file
-
-```bash
-CAR2DB_API_KEY=your_api_key_here
-CAR2DB_REFERER=https://yourproject.com
-CAR2DB_LANGUAGE=en-US
-MCP_TRANSPORT=stdio
-```
-
-## Available Tools
-
-### Smart Tools (High-Level)
-
-| Tool | Description | Key Parameters |
-|------|-------------|----------------|
-| `search_vehicles` | Natural language vehicle search | `q` (search text), `typeId`, `yearFrom`, `yearTo` |
-| `get_trim_full` | Complete trim specifications | `trimId` |
-| `get_equipment_full` | Full equipment/package details | `equipmentId` |
-| `browse_catalog` | Navigate catalog hierarchy | `level` (makes/models/generations/series/trims/equipments), parent IDs |
-
-### Low-Level Tools (Direct API Access)
-
-| Tool | Description | Key Parameters |
-|------|-------------|----------------|
-| `list_makes` | List all vehicle manufacturers | `page`, `itemsPerPage`, `typeId` |
-| `list_models` | List models by make | `makeId`, `typeId`, pagination |
-| `list_generations` | List model generations | `modelId`, `typeId`, pagination |
-| `list_series` | List series (body styles) | `modelId`, `generationId`, `typeId`, pagination |
-| `list_trims` | List trims (engine variants) | `seriesId`, `modelId`, `typeId`, pagination |
-| `get_year_vehicles` | Vehicles by production year | `year`, `typeId` |
-
-### Tool Parameters Reference
-
-- **`typeId`**: Vehicle type filter
-  - `1` = Cars
-  - `2` = Motorcycles
-  - `3` = Trucks
-
-- **`page`**: Page number (default: 1)
-- **`itemsPerPage`**: Items per page (default: 30)
-
-## Usage Examples
-
-### Example 1: Find specific vehicle specifications
-
-```
-Claude: "What are the specifications of 2020 BMW X5 xDrive40i?"
-
-Agent workflow:
-1. search_vehicles(q: "BMW X5 xDrive40i 2020")
-2. get_trim_full(trimId: <from_search_results>)
-3. Returns: breadcrumbs, key specs, full specifications, available equipments
-```
-
-### Example 2: Compare equipment packages
-
-```
-Claude: "Compare equipment packages for Toyota Camry 2023"
-
-Agent workflow:
-1. search_vehicles(q: "Toyota Camry 2023")
-2. get_trim_full(trimId: ...) → get equipment list
-3. get_equipment_full(equipmentId: A) → package A options
-4. get_equipment_full(equipmentId: B) → package B options
-5. Compare and present differences
-```
-
-### Example 3: Browse catalog
-
-```
-Claude: "Show me all Tesla models"
-
-Agent workflow:
-1. browse_catalog(level: "makes") → find Tesla
-2. browse_catalog(level: "models", makeId: 56) → all Tesla models
-3. browse_catalog(level: "trims", modelId: 789) → trims for Model 3
-```
-
-### Example 4: Year-based search
-
-```
-Claude: "What electric SUVs were available in 2024?"
-
-Agent workflow:
-1. get_year_vehicles(year: 2024, typeId: 1)
-2. Filter for electric powertrains
-3. Filter for SUV body types
-4. Present results
-```
-
-## SSE Mode (Remote Access)
-
-For remote access or integration with web services, use SSE transport:
-
-### Start SSE Server
-
-```bash
-export MCP_TRANSPORT=sse
-export MCP_SSE_PORT=3000
-npm start
-```
-
-Or with Docker:
-
-```bash
-docker-compose up -d
-```
-
-### SSE Endpoints
-
-- **SSE Connection:** `GET http://localhost:3000/sse`
-- **Messages:** `POST http://localhost:3000/messages`
-- **Health Check:** `GET http://localhost:3000/health`
-
-## API Coverage
-
-This MCP server provides access to Car2DB API v3 endpoints:
-
-- `/search/vehicles` — Vehicle search
-- `/makes` — Manufacturers list
-- `/models` — Vehicle models
-- `/generations` — Model generations
-- `/series` — Body style series
-- `/trims` — Engine/transmission trims
-- `/trims/{id}/full` — Complete trim data
-- `/equipments/{id}/full` — Equipment packages
-- `/years/{year}` — Vehicles by year
-
-**Base URL:** `https://v3.api.car2db.com`
-
-## Development
-
-### Build
-
-```bash
-npm run build
-```
-
-### Type Check
-
-```bash
 npm run typecheck
 ```
 
-### Development Mode
+## Links
 
-```bash
-npm run dev
-```
-
-## Get API Access
-
-- **Purchase API Key:** https://car2db.com/api/
-- **Try Demo Key:** https://car2db.com/api-token-demo/
-- **API Documentation:** https://v3.api.car2db.com/docs
-
-## Requirements
-
-- Node.js >= 20.0.0
-- Valid Car2DB API key
+- [Car2DB API](https://car2db.com/api/) and [API documentation](https://v3.api.car2db.com/docs)
+- [Code examples](https://github.com/car2db/car2db-api-v3-examples): Python, JavaScript, PHP, C#, Go, cURL, Postman
+- [npm package](https://www.npmjs.com/package/@car2db/mcp-server)
+- Questions about the API and keys: support@car2db.com, [Telegram](https://t.me/car2db_support_bot)
+- Problems with this server: [GitHub Issues](https://github.com/car2db/car2db-api-v3-mcp/issues)
 
 ## License
 
-MIT License
-
-## Links
-
-- **Repository:** https://github.com/car2db/car2db-api-v3-mcp
-- **npm Package:** https://www.npmjs.com/package/@car2db/mcp-server
-- **Car2DB API:** https://car2db.com/api/
-- **Model Context Protocol:** https://modelcontextprotocol.io/
-
-## Support
-
-For API-related questions and support:
-- Email: support@car2db.com
-- Website: https://car2db.com
-- Telegram: https://t.me/car2db_support_bot
-
-For MCP server issues:
-- GitHub Issues: https://github.com/car2db/car2db-api-v3-mcp/issues
+MIT

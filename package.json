@@ -1,7 +1,8 @@
 {
   "name": "@car2db/mcp-server",
-  "version": "1.0.2",
-  "description": "MCP server for Car2DB API v3, allowing LLM agents to work with the automotive database",
+  "version": "1.0.3",
+  "mcpName": "io.github.car2db/mcp-server",
+  "description": "MCP server for car specifications: makes, models, generations, trims, technical data and equipment from the Car2DB API",
   "main": "dist/index.js",
   "type": "module",
   "bin": {
@@ -15,24 +16,32 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
+    "model-context-protocol",
     "car2db",
+    "car",
     "vehicle",
     "automotive",
-    "api",
-    "model-context-protocol"
+    "car-specs",
+    "vehicle-data",
+    "car-database",
+    "api"
   ],
   "author": "Car2DB",
   "license": "MIT",
+  "homepage": "https://car2db.com/api/",
+  "files": [
+    "dist",
+    "!dist/*.mcpb"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/car2db/car2db-api-v3-mcp.git"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.4",
-    "express": "^4.21.2"
+    "@modelcontextprotocol/sdk": "^1.0.4"
   },
   "devDependencies": {
-    "@types/express": "^5.0.0",
     "@types/node": "^22.10.5",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3"

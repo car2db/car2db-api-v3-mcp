@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.car2db/mcp-server",
+  "title": "Car2DB",
+  "description": "Car specifications: makes, models, generations, trims, technical data and equipment. Free demo key.",
+  "version": "1.0.3",
+  "websiteUrl": "https://car2db.com/api/",
+  "repository": {
+    "url": "https://github.com/car2db/car2db-api-v3-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/car2db/car2db-api-v3-mcp/master/assets/icons/car2db-light.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@car2db/mcp-server",
+      "version": "1.0.3",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "CAR2DB_API_KEY",
+          "description": "Car2DB API key. Free demo key: https://car2db.com/api-token-demo/",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "CAR2DB_REFERER",
+          "description": "URL of your project, sent in the Referer header",
+          "isRequired": false,
+          "placeholder": "https://yourproject.com"
+        },
+        {
+          "name": "CAR2DB_LANGUAGE",
+          "description": "Language of specifications and equipment",
+          "isRequired": false,
+          "default": "en-US",
+          "choices": ["en-US", "de-DE", "es-ES", "fr-FR", "it-IT", "pl-PL", "pt-BR", "da-DA", "tr-TR", "ru-RU", "ar-SA"]
+        }
+      ]
+    }
+  ]
+}
